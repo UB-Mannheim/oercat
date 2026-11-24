@@ -1,10 +1,10 @@
 [project]
 name = "oercat"
-version = "0.1.0"
+version = "0.1.1"
 description = "Dashboard for browsing a collection of Open Education Resources with a focus und AI & Data Literacy"
 readme = "README.md"
 authors = [
-    { name = "tsmdt", email = "thomas.schmidt@uni-mannheim.de" }
+    { name = "Thomas Schmidt", email = "thomas.schmidt@uni-mannheim.de" }
 ]
 requires-python = ">=3.13"
 dependencies = [
