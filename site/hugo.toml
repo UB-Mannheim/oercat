@@ -17,7 +17,7 @@ enableRobotsTXT = false
 
 [params]
   # "Suggest new OER" link under the tagline: opens the "Add a new OER" issue form.
-  suggestOERURL = "https://github.com/UB-Mannheim/oercat/issues/new?template=add-oer.yml"
+  suggestOERURL = "https://github.com/UB-Mannheim/oercat/issues/new/choose"
 
 # The search page also emits /<lang>/index.json, the client-side search index.
 [outputs]
