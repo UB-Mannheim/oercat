@@ -1,0 +1,89 @@
+name: Suggest an OER provider
+description: Point the OERcat curators to a platform, repository or project that offers a collection of OER on AI or data literacy.
+title: "[Provider]: "
+labels: ["provider suggestion"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do you know a platform, repository or project that publishes **several** open educational
+        resources on AI or data literacy (for example [DARIAH-Campus](https://campus.dariah.eu/) or
+        [The Carpentries](https://carpentries.org/))? Tell us about it here and the OERcat
+        curators will take a look.
+
+        > Want to suggest a single resource instead? Please use the **"Add a new OER"** template.
+
+  - type: input
+    id: name
+    attributes:
+      label: Provider name
+      placeholder: DARIAH-Campus
+    validations:
+      required: true
+
+  - type: input
+    id: url
+    attributes:
+      label: Link
+      description: Link to the provider's website or to its collection of learning resources.
+      placeholder: https://campus.dariah.eu/
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What does the provider offer?
+      description: |
+        A few sentences on the provider and its resources: topics, formats (courses, videos,
+        tutorials, ...), target groups. Why would it be a good fit for OERcat?
+    validations:
+      required: true
+
+  - type: dropdown
+    id: size
+    attributes:
+      label: Approximate number of relevant resources
+      options:
+        - Unknown / not sure
+        - Fewer than 10
+        - 10 – 50
+        - 50 – 200
+        - More than 200
+
+  - type: dropdown
+    id: languages
+    attributes:
+      label: Languages
+      multiple: true
+      options:
+        - Unknown / not sure
+        - English
+        - German
+        - Other (please specify in notes)
+
+  - type: dropdown
+    id: licensing
+    attributes:
+      label: Licensing
+      description: Are the resources published under an open license (e.g. Creative Commons)?
+      options:
+        - Unknown / not sure
+        - All or most resources are openly licensed
+        - Some resources are openly licensed
+        - Resources are free to use, but not openly licensed
+
+  - type: textarea
+    id: examples
+    attributes:
+      label: Example resources
+      description: Links to one or two typical resources from this provider, one per line (optional).
+      render: text
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Additional notes
+      description: |
+        Anything else that might help, e.g. whether the provider offers an API, OAI-PMH interface
+        or metadata export, or whether you are affiliated with it.

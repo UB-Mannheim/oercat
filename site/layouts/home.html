@@ -4,7 +4,13 @@
 
 <section class="hero">
   <h1>{{ i18n "hero_title" }}</h1>
-  <p class="tagline">{{ i18n "tagline" | markdownify }}</p>
+  <p class="tagline">
+    {{ i18n "tagline" | markdownify }}
+    {{- with site.Params.suggestOERURL }}
+      {{- $link := printf `<a href="%s" target="_blank" rel="noopener">GitHub</a>` . }}
+      {{ i18n "suggest_oer" (dict "link" $link) | safeHTML }}
+    {{- end }}
+  </p>
   <form class="search" role="search" action="" onsubmit="return false">
     <label class="visually-hidden" for="q">{{ i18n "search_label" }}</label>
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>

@@ -1,0 +1,422 @@
+name: Add a new OER
+description: Suggest a single open educational resource (OER) on AI or data literacy for OERcat.
+title: "[OER]: "
+labels: ["new OER"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for suggesting a resource for **OERcat**! 😺
+
+        This form follows the [DALIA Interchange Format (DIF V1.4)](https://doi.org/10.5281/zenodo.17871138).
+        Only the first four fields (**Title, Link, Authors, License**) are mandatory. Please fill in
+        everything else as far as you can. Whenever you are unsure, pick **"Unknown / not sure"**
+        and the OERcat curators will complete the entry.
+
+        Before you submit, please [search OERcat](https://ub-mannheim.github.io/oercat/en/) to
+        check that the resource isn't listed yet.
+
+        > Want to point us to a whole platform or collection of OER instead? Please use the
+        > [**"Suggest an OER provider"**](https://github.com/UB-Mannheim/oercat/issues/new?template=suggest-provider.yml) template.
+
+  # ---------------------------------------------------------------------------
+  # Mandatory fields (DIF: Title, Link, Authors, License)
+  # ---------------------------------------------------------------------------
+  - type: input
+    id: title
+    attributes:
+      label: Title
+      description: The title of the resource. Separate a subtitle with a colon.
+      placeholder: "Introduction to Machine Learning: A hands-on course for beginners"
+    validations:
+      required: true
+
+  - type: textarea
+    id: link
+    attributes:
+      label: Link
+      description: |
+        Link(s) to the resource. Prefer a DOI over other URLs. Put each link on its own line.
+      placeholder: |
+        https://doi.org/10.5281/zenodo.10122153
+        https://example.org/my-course/
+      render: text
+    validations:
+      required: true
+
+  - type: textarea
+    id: authors
+    attributes:
+      label: Authors
+      description: |
+        The people or organisations who created the resource, one per line.
+        Format: `Surname, First name` for people and the organisation's name for organisations.
+        Add an ORCID (people) or ROR / Wikidata ID (organisations) if you know it.
+        If no author is named, write `unknown`.
+      placeholder: |
+        Mustermann, Max : {https://orcid.org/0000-0001-2345-6789}
+        Musterfrau, Paula
+        Nationale Forschungsdateninfrastruktur : {organization https://ror.org/05qj6w324}
+      render: text
+    validations:
+      required: true
+
+  - type: dropdown
+    id: license
+    attributes:
+      label: License
+      description: |
+        The license(s) of the resource ([SPDX identifiers](https://spdx.org/licenses/)). You can
+        select more than one. If the license isn't listed, pick "Other" and name it under
+        *Additional notes*.
+      multiple: true
+      options:
+        - CC0-1.0
+        - CC-BY-4.0
+        - CC-BY-SA-4.0
+        - CC-BY-ND-4.0
+        - CC-BY-NC-4.0
+        - CC-BY-NC-SA-4.0
+        - CC-BY-NC-ND-4.0
+        - CC-BY-3.0-DE
+        - CC-BY-SA-3.0-DE
+        - CC-BY-3.0
+        - CC-BY-SA-3.0
+        - MIT
+        - Apache-2.0
+        - GPL-3.0-or-later
+        - BSD-3-Clause
+        - Other open license (please specify in notes)
+        - Proprietary / all rights reserved
+        - Unknown / not specified
+    validations:
+      required: true
+
+  # ---------------------------------------------------------------------------
+  # Recommended fields
+  # ---------------------------------------------------------------------------
+  - type: markdown
+    attributes:
+      value: |
+        ---
+        ### Recommended information
+        The following fields are optional, but they make the resource much easier to find.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: A short description of the resource. You can copy the abstract from the resource page.
+      placeholder: This self-paced course introduces the basic concepts of machine learning ...
+
+  - type: textarea
+    id: teaches
+    attributes:
+      label: Teaches (learning objectives)
+      description: What learners should know or be able to do after working through the resource.
+      placeholder: Learners are able to explain the difference between supervised and unsupervised learning.
+
+  - type: dropdown
+    id: learning_resource_type
+    attributes:
+      label: Learning resource type
+      description: |
+        The pedagogical type of the resource. Choose the most specific type, e.g. *Textbook*
+        rather than *Book*. You can select more than one.
+      multiple: true
+      options:
+        - Unknown / not sure
+        - Article
+        - Assessment
+        - BestPractices (best practices)
+        - Book
+        - CaseStudy (case study)
+        - CodeNotebook (code notebook)
+        - Cookbook
+        - Course
+        - Data
+        - Diagram
+        - DrillAndPractice (drill and practice)
+        - Educational Game
+        - Experiment
+        - Lecture
+        - LessonPlan (lesson plan)
+        - Map
+        - Podcast
+        - Poster
+        - Questionnaire
+        - ReferenceWork (reference work)
+        - Report
+        - Script
+        - SheetMusic (sheet music)
+        - Simulation
+        - SoftwareApplication (software application)
+        - SoftwareSourceCode (software source code)
+        - Textbook
+        - Thesis
+        - Tutorial
+        - Webpage
+        - WebPortal (web portal)
+        - WebSite (website)
+        - Worksheet
+        - Workshop
+        - OtherResourceType (other)
+
+  - type: dropdown
+    id: media_type
+    attributes:
+      label: Media type
+      description: |
+        The main modality of the content. Choose *Multipart* if the resource consists of several
+        parts with their own DOIs. You can select more than one.
+      multiple: true
+      options:
+        - Unknown / not sure
+        - Text
+        - Video
+        - Audio
+        - Presentation
+        - Code
+        - Image
+        - Multipart
+
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language
+      description: The language(s) of the resource. If it isn't listed, pick "Other" and name it under *Additional notes*.
+      multiple: true
+      options:
+        - Unknown / not sure
+        - English (en)
+        - German (de)
+        - French (fr)
+        - Spanish (es)
+        - Italian (it)
+        - Dutch (nl)
+        - Other (please specify in notes)
+
+  - type: dropdown
+    id: discipline
+    attributes:
+      label: Discipline
+      description: |
+        The subject area(s) of the resource, following the German university subject
+        classification ([Hochschulfächersystematik](https://w3id.org/kim/hochschulfaechersystematik/scheme)).
+        Choose the most specific entries that fit. Pick *Interdisciplinary* for general AI and
+        data literacy resources.
+      multiple: true
+      options:
+        - Unknown / not sure
+        - Interdisciplinary (n0)
+        - Humanities – whole subject group (n1)
+        - ↳ Humanities (general) (n01)
+        - ↳ Protestant Theology, Protestant Religious Education (n02)
+        - ↳ Catholic Theology, Catholic Religious Education (n03)
+        - ↳ Philosophy (n04)
+        - ↳ History (n05)
+        - ↳ Information and Library Sciences (n06)
+        - ↳ General and Comparative Literary Studies and Linguistics (n07)
+        - ↳ Classical Philology, Modern Greek (n08)
+        - ↳ German Studies (German, Germanic Languages excl. English) (n09)
+        - ↳ English Studies, American Studies (n10)
+        - ↳ Romance Studies (n11)
+        - ↳ Slavic, Baltic, Finno-Ugrian Studies (n12)
+        - ↳ Other linguistic and cultural studies (n13)
+        - ↳ Cultural Studies in the narrower sense (n14)
+        - ↳ Islamic Studies/Islamic Theology (n18)
+        - ↳ Media Science (n19)
+        - Sports – whole subject group (n2)
+        - ↳ Sports, Sports Science (n22)
+        - Law, Economics and Social Sciences – whole subject group (n3)
+        - ↳ Law, Economics and Social Sciences (general) (n23)
+        - ↳ Regional Studies (n24)
+        - ↳ Political Science (n25)
+        - ↳ Social Sciences/Sociology (n26)
+        - ↳ Applied Social Science (n27)
+        - ↳ Law (n28)
+        - ↳ Administrative Sciences (n29)
+        - ↳ Business and Economics (n30)
+        - ↳ Business Engineering specialising in Economics (n31)
+        - ↳ Psychology (n32)
+        - ↳ Educational Sciences (n33)
+        - ↳ Communication Science/Journalism (n34)
+        - Mathematics, Natural Sciences – whole subject group (n4)
+        - ↳ Mathematics, Natural Sciences (general) (n36)
+        - ↳ Mathematics (n37)
+        - ↳ Physics, Astronomy (n39)
+        - ↳ Chemistry (n40)
+        - ↳ Pharmacy (n41)
+        - ↳ Biology (n42)
+        - ↳ Geosciences (excl. Geography) (n43)
+        - ↳ Geography (n44)
+        - Human Medicine / Health Sciences – whole subject group (n5)
+        - ↳ Health Sciences (general) (n48)
+        - ↳ Human Medicine (excl. Dentistry) (n49)
+        - ↳ Dentistry (n50)
+        - Agricultural, Forest and Nutritional Sciences, Veterinary medicine – whole subject group (n7)
+        - ↳ Veterinary Medicine (n51)
+        - ↳ Land Management Engineering, Environmental Design (n57)
+        - ↳ Agricultural Science, Food- and Beverage Technology (n58)
+        - ↳ Forestry, Wood Science (n59)
+        - ↳ Nutritional and Domestic Science (n60)
+        - Engineering Sciences – whole subject group (n8)
+        - ↳ Engineering (general) (n61)
+        - ↳ Mining, Metallurgy (n62)
+        - ↳ Mechanical Engineering / Process Engineering (n63)
+        - ↳ Electrical Engineering and Information Engineering (n64)
+        - ↳ Traffic Engineering, Nautical Science (n65)
+        - ↳ Architecture, Interior Architecture (n66)
+        - ↳ Spatial Planning (n67)
+        - ↳ Civil Engineering (n68)
+        - ↳ Surveying (n69)
+        - ↳ Business Engineering specialising in Engineering Sciences (n70)
+        - ↳ Computer Science (n71)
+        - ↳ Materials Science and Materials Engineering (n72)
+        - Art, Art Theory – whole subject group (n9)
+        - ↳ Art, Art Theory (general) (n74)
+        - ↳ Fine Arts (n75)
+        - ↳ Design (n76)
+        - ↳ Performing Arts, Film and Television Studies, Theatre Studies (n77)
+        - ↳ Music, Musicology (n78)
+
+  - type: dropdown
+    id: proficiency_level
+    attributes:
+      label: Proficiency level
+      description: |
+        The prior knowledge of AI / data literacy that learners need for this resource, from
+        *Novice* to *Expert* (Dreyfus model). This is about the topic, not about the target group.
+      multiple: true
+      options:
+        - Unknown / not sure
+        - Novice
+        - AdvancedBeginner (advanced beginner)
+        - Competent
+        - Proficient
+        - Expert
+
+  - type: dropdown
+    id: target_group
+    attributes:
+      label: Target group
+      description: The learners the resource is intended for. You can select more than one.
+      multiple: true
+      options:
+        - Unknown / not sure
+        - School students (StudentSchool)
+        - Bachelor students (BachelorStudent)
+        - Master's students (Master'sStudent)
+        - PhD students (PhDStudent)
+        - Data stewards (DataSteward)
+        - School teachers (TeacherSchool)
+        - University teachers (TeacherHigherEducation)
+        - Researchers (Researcher)
+        - Content providers (ContentProvider)
+        - Librarians (Librarian)
+        - Archivists (Archivist)
+        - Museum professionals (MuseumProfessional)
+
+  - type: input
+    id: keywords
+    attributes:
+      label: Keywords
+      description: Main topics of the resource, separated by commas.
+      placeholder: machine learning, data quality, research data management
+
+  - type: input
+    id: publication_date
+    attributes:
+      label: Publication date
+      description: |
+        Date of first publication as `YYYY-MM-DD`, `YYYY-MM` or `YYYY`. Leave empty if unknown.
+      placeholder: "2024-03-31"
+
+  - type: dropdown
+    id: file_format
+    attributes:
+      label: File format
+      description: |
+        The file format(s) the resource is available in. Choose *Not downloadable* for content
+        that is only streamed or shown on a website (e.g. YouTube videos).
+      multiple: true
+      options:
+        - Unknown / not sure
+        - Not downloadable (stream / website only)
+        - .html
+        - .pdf
+        - .mp4
+        - .md
+        - .ipynb
+        - .pptx
+        - .docx
+        - .odt
+        - .odp
+        - .h5p
+        - .epub
+        - .zip
+        - .mbz (Moodle backup)
+        - .mp3
+        - .rmd
+        - Other (please specify in notes)
+
+  - type: dropdown
+    id: accessibility
+    attributes:
+      label: Accessibility features
+      description: |
+        Accessibility features of the resource, based on the
+        [schema.org accessibility vocabulary](https://www.w3.org/2021/a11y-discov-vocab/latest/).
+      multiple: true
+      options:
+        - Unknown / not sure
+        - No accessibility features known
+        - alternativeText (alternative text for images)
+        - audioDescription (audio description)
+        - captions
+        - closedCaptions (closed captions)
+        - openCaptions (open captions)
+        - transcript
+        - signLanguage (sign language)
+        - longDescription (long description)
+        - structuralNavigation (structural navigation)
+        - tableOfContents (table of contents)
+        - taggedPDF (tagged PDF)
+        - MathML
+        - Other (please specify in notes)
+
+  - type: input
+    id: community
+    attributes:
+      label: Community
+      description: |
+        Communities, projects or institutions associated with the resource. Add **(S)** if they
+        support or host the resource and **(R)** if they recommend it. Separate several with commas.
+      placeholder: NFDI4Culture (S), DALIA (R)
+
+  - type: input
+    id: publisher
+    attributes:
+      label: Publisher / platform
+      description: The platform or repository where the resource is published.
+      placeholder: Zenodo, TIB AV-Portal, ZOERR, GitHub, ...
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Additional notes
+      description: |
+        Anything else the curators should know, e.g. licenses or languages that weren't listed,
+        related resources, version or contributors.
+
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: Checklist
+      options:
+        - label: The resource is about AI literacy and/or data literacy.
+          required: true
+        - label: The resource is freely accessible online.
+          required: true
+        - label: I searched OERcat and the resource isn't listed yet.
+          required: true

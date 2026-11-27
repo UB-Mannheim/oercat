@@ -1,9 +1,10 @@
 # UI strings (German). Keys starting with facet_ are filter / field titles and
 # must exist for every key in oercat/schema.py FACETS.
 header_title: AiDaLi · OERcat 😺
-header_version_hint: Beta Version
+header_version_hint: Beta
 hero_title: OER-Katalog AI & Data Literacy
-tagline: Eine Sammlung offener Bildungsressourcen (OER) zu Künstlicher Intelligenz und Datenkompetenz. Zusammengetragen im [Projekt AiDaLi](https://www.uni-mannheim.de/zll/projekte/aidali-durch-oer-produktion-zu-ai-und-data-literacy/) der [Universität Mannheim](https://www.uni-mannheim.de).
+tagline: Eine Sammlung offener Bildungsressourcen (OER) zu KI und Datenkompetenz. Zusammengetragen im [Projekt AiDaLi](https://www.uni-mannheim.de/zll/projekte/aidali-durch-oer-produktion-zu-ai-und-data-literacy/) der [Universität Mannheim](https://www.uni-mannheim.de).
+suggest_oer: "Neue OER können auf {{ .link }} vorschlagen werden."
 search_label: Katalog durchsuchen
 search_placeholder: Starte eine Suche ...
 stats_oer: OER
