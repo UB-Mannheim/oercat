@@ -1,6 +1,7 @@
 <header class="site-header">
   <div class="container site-header-inner">
     <a class="brand" href="{{ "" | relLangURL }}">{{ i18n "header_title" }}</a>
+    <p class="version-hint"> {{ i18n "header_version_hint" }}</p>
     <nav class="lang-switch" aria-label="Language">
       {{ range .AllTranslations }}
         {{ if eq .Language.Lang $.Language.Lang }}
